@@ -6,6 +6,13 @@ Set up the shared tools in the virtual environment from the repository root:
 python -m pip install -e .
 ```
 
+For linting, install the development dependencies and run Ruff:
+
+```powershell
+python -m pip install -e '.[dev]'
+python -m ruff check .
+```
+
 With the virtual environment activated, run a solution directly from the
 repository root:
 
@@ -37,6 +44,7 @@ match; it does nothing for real input.
 
 ## Run all demos
 
-GitHub Actions runs all demos on pushes and pull requests. Each day must have
-a `dayN` folder containing `solution.py` and `demo.txt`; the solution should
-check its expected demo results with `check_demo_result`.
+GitHub Actions lints the Python code and runs all demos on pushes and pull
+requests. Each day must have a `dayN` folder containing `solution.py` and
+`demo.txt`; the solution should check its expected demo results with
+`check_demo_result`.

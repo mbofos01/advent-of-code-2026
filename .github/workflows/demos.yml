@@ -17,19 +17,25 @@ jobs:
         with:
           python-version: "3.14"
       - name: Install project
-        run: python -m pip install -e .
+        run: python -m pip install -e '.[dev]'
+      - name: Lint Python
+        run: python -m ruff check .
       - name: Run all demos
-        shell: pwsh
+        shell: bash
         run: |
-          $days = @(Get-ChildItem -Directory | Where-Object { $_.Name -match '^day\d+$' })
-          if ($days.Count -eq 0) { throw "No day directories found." }
-          foreach ($day in $days) {
-            $solution = Join-Path $day.FullName "solution.py"
-            $demo = Join-Path $day.FullName "demo.txt"
-            if (-not (Test-Path -PathType Leaf $solution) -or -not (Test-Path -PathType Leaf $demo)) {
-              throw "$($day.Name) must contain solution.py and demo.txt."
-            }
-            Write-Host "Running $($day.Name) demo"
-            python $solution --demo
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          }
+          shopt -s nullglob
+          found=false
+          for day in day*/; do
+            [[ $day =~ ^day[0-9]+/$ ]] || continue
+            found=true
+            if [[ ! -f ${day}solution.py || ! -f ${day}demo.txt ]]; then
+              echo "${day%/} must contain solution.py and demo.txt." >&2
+              exit 1
+            fi
+            echo "Running ${day%/} demo"
+            python "${day}solution.py" --demo
+          done
+          if [[ $found == false ]]; then
+            echo "No day directories found." >&2
+            exit 1
+          fi
