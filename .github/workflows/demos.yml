@@ -1,0 +1,35 @@
+name: Demo solutions
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  demos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install project
+        run: python -m pip install -e .
+      - name: Run all demos
+        shell: pwsh
+        run: |
+          $days = @(Get-ChildItem -Directory | Where-Object { $_.Name -match '^day\d+$' })
+          if ($days.Count -eq 0) { throw "No day directories found." }
+          foreach ($day in $days) {
+            $solution = Join-Path $day.FullName "solution.py"
+            $demo = Join-Path $day.FullName "demo.txt"
+            if (-not (Test-Path -PathType Leaf $solution) -or -not (Test-Path -PathType Leaf $demo)) {
+              throw "$($day.Name) must contain solution.py and demo.txt."
+            }
+            Write-Host "Running $($day.Name) demo"
+            python $solution --demo
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
