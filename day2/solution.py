@@ -1,5 +1,6 @@
-from tools import puzzle_runner, read_string
 from collections import Counter
+
+from tools import puzzle_runner, read_string
 
 stack = ["r", "o", "y", "g", "b", "v"]
 
