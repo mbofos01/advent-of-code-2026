@@ -1,6 +1,6 @@
 from collections import Counter
 
-from tools import puzzle_runner, read_digits
+from tools import puzzle_runner, read_digits, timed
 
 input_path = puzzle_runner.input_file(__file__)
 numbers = read_digits(input_path)
@@ -8,6 +8,7 @@ numbers = read_digits(input_path)
 counter = Counter(numbers)
 
 
+@timed
 def part1(counter):
     """
     Calculate the product of the counts of the three most common items in the counter.
@@ -28,6 +29,7 @@ def part1(counter):
     return product
 
 
+@timed
 def part2(counter):
     """
     Calculate the product of the counts of the three least common items in the counter.

@@ -1,6 +1,6 @@
 from collections import Counter
 
-from tools import puzzle_runner, read_string
+from tools import puzzle_runner, read_string, timed
 
 stack = ["r", "o", "y", "g", "b", "v"]
 
@@ -28,6 +28,7 @@ def __calc__(letter, position):
     return counter, index
 
 
+@timed
 def part1(data):
     """
     Part 1 solution.
@@ -69,6 +70,7 @@ def __strategies__():
     return strategies
 
 
+@timed
 def part2(data):
     """
     Part 2 solution.
