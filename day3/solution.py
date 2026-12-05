@@ -59,15 +59,15 @@ def __sort__(*corners):
     return tuple(sorted(corners))
 
 
-def __valid__(r, l, d, u, max_row, max_col):
+def __valid__(right, left, down, up, max_row, max_col):
     """
     Check that four corners are inside the grid and are all distinct.
 
     Args:
-        r (tuple[int, int]): The "right" corner as (row, col).
-        l (tuple[int, int]): The "left" corner as (row, col).
-        d (tuple[int, int]): The "down" corner as (row, col).
-        u (tuple[int, int]): The "up" (starting) corner as (row, col).
+        right (tuple[int, int]): The "right" corner as (row, col).
+        left (tuple[int, int]): The "left" corner as (row, col).
+        down (tuple[int, int]): The "down" corner as (row, col).
+        up (tuple[int, int]): The "up" (starting) corner as (row, col).
         max_row (int): The number of rows in the grid.
         max_col (int): The number of columns in the grid.
 
@@ -75,28 +75,28 @@ def __valid__(r, l, d, u, max_row, max_col):
         bool: True if the corners form a candidate square worth checking.
     """
     return (
-        r[0] >= 0
-        and r[1] >= 0
-        and l[0] >= 0
-        and l[1] >= 0
-        and d[0] >= 0
-        and d[1] >= 0
-        and u[0] >= 0
-        and u[1] >= 0
-        and r[0] < max_row
-        and r[1] < max_col
-        and l[0] < max_row
-        and l[1] < max_col
-        and d[0] < max_row
-        and d[1] < max_col
-        and u[0] < max_row
-        and u[1] < max_col
-        and r != l
-        and r != d
-        and r != u
-        and l != d
-        and l != u
-        and d != u
+        right[0] >= 0
+        and right[1] >= 0
+        and left[0] >= 0
+        and left[1] >= 0
+        and down[0] >= 0
+        and down[1] >= 0
+        and up[0] >= 0
+        and up[1] >= 0
+        and right[0] < max_row
+        and right[1] < max_col
+        and left[0] < max_row
+        and left[1] < max_col
+        and down[0] < max_row
+        and down[1] < max_col
+        and up[0] < max_row
+        and up[1] < max_col
+        and right != left
+        and right != down
+        and right != up
+        and left != down
+        and left != up
+        and down != up
     )
 
 

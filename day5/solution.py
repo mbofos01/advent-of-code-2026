@@ -3,7 +3,6 @@ from itertools import product
 
 from tools import puzzle_runner, timed
 
-
 TOTAL_OPS = 3
 THRESHOLD = 4
 
