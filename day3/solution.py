@@ -123,10 +123,10 @@ def part2(data):
                     up = (row_index, col_index)
                     if (
                         __valid__(
-                            r=right,
-                            l=left,
-                            d=down,
-                            u=up,
+                            right=right,
+                            left=left,
+                            down=down,
+                            up=up,
                             max_row=len(data),
                             max_col=len(data[0]),
                         )
@@ -155,10 +155,10 @@ def part2(data):
                         up = (row_index, col_index)
                         if (
                             __valid__(
-                                r=right,
-                                l=left,
-                                d=down,
-                                u=up,
+                                right=right,
+                                left=left,
+                                down=down,
+                                up=up,
                                 max_row=len(data),
                                 max_col=len(data[0]),
                             )
