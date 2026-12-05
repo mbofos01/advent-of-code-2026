@@ -1,7 +1,7 @@
 import enum
+from itertools import product
 
 from tools import puzzle_runner, timed
-from itertools import product
 
 
 TOTAL_OPS = 3
